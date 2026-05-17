@@ -1,302 +1,346 @@
 # 🧠 Vibe Coder Template
 
-> A clean, modern GitHub template for building, reviewing, shipping, and scaling software **the right way**.
+> A workflow-enforcing engineering system for building, reviewing, shipping, and operating production software with AI-assisted development.
 
-This is not just a starter repo. It is a **workflow-enforcing template** designed to teach and reinforce real-world GitHub, CI/CD, and engineering best practices.
+This is not a starter repo. It is an **opinionated engineering system** combining Git workflows, CI/CD, AWS standards, and AI-driven development rules.
+
+---
 
 ## ✨ Philosophy
-- Clarity over cleverness
-- Small commits, steady progress
-- Automation over discipline
-- Readable > smart
-- If deploying feels scary, fix the pipeline
+
+* Automation over discipline
+* Consistency over cleverness
+* Safety over speed without control
+* Small commits, verifiable changes
+* Production thinking from day one
+* Treat solo development like a team system
+
+---
 
 ## ⚙️ Tech Stack
-- **Runtime:** Node.js
-- **Frontend:** React (Vite)
-- **Backend:** Node.js (API-ready)
-- **Tooling:** ESLint, Prettier, Husky
-- **CI:** GitHub Actions
-- **Infra-ready:** AWS / Serverless / Terraform friendly
-- **Repo Style:** Monorepo
 
-## 🚀 One-Click Repository Setup (Required)
+* Runtime: Node.js
+* Frontend: React (Vite + TypeScript)
+* Backend: Node.js (API / Lambda-ready)
+* Infrastructure: AWS CDK v2
+* CI/CD: GitHub Actions
+* Tooling: ESLint, Prettier, Husky
+* Architecture: Monorepo
 
-After creating a repository from this template, run:
+---
+
+## 🚀 One-Click Setup
+
+After creating a repo from this template:
 
 ```bash
 chmod +x scripts/bootstrap-repo.sh
 ./scripts/bootstrap-repo.sh
 ```
 
-### What the bootstrap script does
+This configures:
 
-The script automatically and safely configures:
+* develop branch initialization
+* branch protection rules
+* CI enforcement
+* security settings
+* repository baseline setup
 
-- Creates and pushes a `develop` branch
-- Sets `develop` as the default branch
-- Enables repository features (issues, projects)
-- Enables security features (Dependabot, vulnerability alerts)
-- Adds CI, license, and branding badges to the README
-- Applies branch protection to `develop` and `main`
-- Requires the `ci` status check before merges
+All future changes must go through PRs.
 
-**Important:**
-The script commits and pushes README changes *before* branch protection is enabled.
-After bootstrap completes, all changes must go through pull requests.
+---
 
-## 🔐 What This Template Enforces
+## 🔐 System Enforcement Model
 
-Once bootstrapped, the repository enforces:
-- No direct commits to `main` or `develop`
-- Feature branches only
-- Pull requests for all changes
-- CI must pass before merge
-- Linting and formatting enforced by CI
-- Pre-commit checks via Husky
-- Security-first defaults
+This repository enforces correctness through layers:
 
-This applies even to solo projects.
+### 1. Code Rules (.claude/rules)
 
-## 🔁 Required GitHub Workflow
+* Backend structure (MVC, validation, error handling)
+* Frontend structure (feature-based React)
+* Infrastructure rules (CDK, IAM safety)
+* CI/CD rules (GitHub Actions enforcement)
+* Security rules (no secrets, least privilege)
+* Testing rules (required coverage for logic)
 
-### 1. Create a feature branch
+---
+
+### 2. AI System Layer (.claude)
+
+* Agents (security, CI, debugging, AWS architecture)
+* Commands (/review, /deploy, /troubleshoot, /incident)
+* Hooks (secrets detection, CDK validation, safety checks)
+* Output styles (architecture, concise, code-only)
+
+AI is constrained by repository rules.
+
+---
+
+### 3. Runtime Governance
+
+* Feature flags system controls runtime behavior
+* Centralized config validation
+* Structured error handling system
+* Request context tracking (requestId propagation)
+* Structured JSON logging enforced
+
+---
+
+### 4. CI/CD Enforcement
+
+GitHub Actions pipelines enforce:
+
+* lint → test → build → security scan
+* PR-only merges
+* develop = staging deployments
+* main = production deployments (manual approval)
+* OIDC-based AWS authentication
+
+---
+
+### 5. Safety Hooks (Local Protection)
+
+Prevents:
+
+* secret leakage
+* unsafe git operations
+* invalid CDK deployments
+* production mistakes
+
+---
+
+## 🔁 Required Workflow
+
+### Step 1 — Create feature branch
+
 ```bash
 git checkout develop
 git pull
-git checkout -b feature/your-feature-name
+git checkout -b feature/name
 ```
 
-### 2. Commit small, meaningful changes
+---
+
+### Step 2 — Implement changes
+
+* Follow `.claude/rules`
+* Use `.claude/agents` guidance
+* Validate locally before push
+
+---
+
+### Step 3 — Local validation
+
+```bash
+npm run lint
+npm run test
+npm run build
+```
+
+---
+
+### Step 4 — AI review (mandatory)
+
+```bash
+/review
+```
+
+Checks:
+
+* architecture
+* security
+* AWS correctness
+* CI readiness
+* observability gaps
+
+---
+
+### Step 5 — Commit & push
+
 ```bash
 git add .
-git commit -m "feat: add your feature"
-git push -u origin feature/your-feature-name
+git commit -m "feat: description"
+git push
 ```
 
-### 3. Open a pull request → `develop`
-- CI runs automatically
-- Review your own changes
-- Fix failures until green
+---
 
-### 4. Merge when green
-- CI must pass
-- Merge via GitHub UI
-- No direct pushes to protected branches
+### Step 6 — Pull request to develop
 
-### 5. Release to production
-- Open a PR from `develop` → `main`
-- This represents a release candidate
-- Merging to `main` is a production event
+* CI runs automatically
+* Must pass all checks
+* No direct merges
 
-## 🤖 Automation & CI
+---
 
-GitHub Actions is used to:
-- Install dependencies
-- Lint JavaScript / JSX
-- Run tests
-- Enforce consistent quality gates
+### Step 7 — Production release
 
-All workflows live in:
-```
-.github/workflows/
-```
+* PR: develop → main
+* Manual approval required
+* Deploy via GitHub Actions
 
-### CI enforcement details
+---
 
-Both `develop` and `main` require the `ci` check to pass before merges.
+## 🤖 AI Command System
 
-If CI is missing or misconfigured, merges are blocked.
+### /review
 
-**"ci — Expected — Waiting for status" means:**
-- The workflow name or trigger does not match the required check
-- Or CI has never run on that branch yet
+Full code and architecture review
 
-**This is intentional. CI must be real, not assumed.**
+### /deploy
 
-## 🔍 Security & Quality
+Validates deployment safety and triggers pipeline rules
 
-Compatible with GitHub security tooling:
-- Dependency Graph
-- Dependabot alerts
-- Dependabot version updates
-- Secret scanning
-- Code scanning (CodeQL-ready)
+### /troubleshoot
 
-The bootstrap script enables vulnerability alerts and automated fixes where available.
+Diagnoses runtime issues using logs and infrastructure signals
 
-## 📦 Releases & Versioning
+### /incident
 
-Supported flows:
-- Feature branches → `develop`
-- Release PRs → `main`
-- Tagged releases
-- Hotfix branches (if needed)
+Used for production failures, rollback guidance, and mitigation
 
-**Branch intent:**
-- `develop` → active development
-- `main` → production-ready code
-
-Releases should be intentional and documented.
-
-## 🚀 Getting Started
-
-### Install dependencies
-
-```bash
-npm install
-```
-
-### Run frontend
-```bash
-npm run dev
-```
-
-### Run backend
-
-```bash
-npm run dev:backend
-```
-
-### Run tests
-```bash
-npm test
-```
-
-Tests are expected for:
-- Critical logic
-- Bug fixes
-- New features
+---
 
 ## 📁 Repository Structure
 
 ```
 vibe-coder-template/
-├── .github/ # CI workflows, PR templates
-├── .husky/ # Git hooks
+├── .github/                # CI/CD workflows
+├── .claude/                # AI system layer
+│   ├── agents/
+│   ├── commands/
+│   ├── hooks/
+│   ├── rules/
+│   ├── skills/
+│   └── output-styles/
 ├── apps/
-│ ├── frontend/ # React app
-│ └── backend/ # API / server
-├── packages/ # Shared libraries
-├── infra/ # Infrastructure definitions
+│   ├── frontend/
+│   └── backend/
+├── packages/
+│   ├── feature-flags/
+│   ├── config/
+├── infra/                  # AWS CDK
 ├── docs/
-│ ├── architecture.md # System design
-│ ├── context.md # Project purpose & scope
-│ ├── decisions.md # Engineering decisions (ADR)
-│ ├── runbook.md # Debugging & operations guide
-│ ├── tasks.md # Lightweight task tracking
-│ └── roadmap.md # Future plans
-├── scripts/ # Repo automation (bootstrap)
-├── .editorconfig
-├── .env.example
-├── eslint.config.mjs
-├── .prettierrc
+│   └── ai-context/
+│       ├── architecture.md
+│       ├── aws-standards.md
+│       ├── backend-patterns.md
+│       ├── frontend-patterns.md
+│       ├── cicd-workflow.md
+│       ├── deployment-flow.md
+│       ├── observability.md
+│       ├── security.md
+│       ├── testing-strategy.md
+│       └── environments.md
+├── scripts/
+├── security/
+├── observability/
 └── README.md
 ```
 
-See `/docs/architecture.md` for deeper details.
+---
 
-## 🗺 Roadmap
+## 📊 CI/CD Model
 
-- Core setup
-- Features
-- Tests
-- CI/CD
-- Production hardening
+### Branch Strategy
 
-## 🧠 Rules of the Repo
-
-- No secrets in code — ever
-- Every change goes through a PR (except initial bootstrap)
-- CI must pass before merge
-- Automation is mandatory
-- Quality is enforced, not hoped for
-- If something hurts, automate it
-
-## 📚 Documentation System
-
-This template includes a structured `/docs` system to enforce clarity and maintainability.
-
-### `context.md`
-Defines:
-- What the project is
-- Why it exists
-- Key constraints and assumptions
-
-Think: product + business context.
+* develop → staging
+* main → production
+* feature/* → PR flow
+* hotfix/* → emergency fixes
 
 ---
 
-### `decisions.md`
-Tracks important engineering decisions.
+### Pipeline Stages
 
-Format (ADR-style):
-- Decision
-- Context
-- Options considered
-- Final choice
-- Trade-offs
-
-Prevents re-discussing the same problems repeatedly.
+1. lint
+2. test
+3. build
+4. security scan
+5. deploy (staging)
+6. manual deploy (production)
 
 ---
 
-### `runbook.md`
-Operational guide for the system.
+## 🔐 Security Model
 
-Includes:
-- How to run locally
-- How to deploy
-- Common errors and fixes
-- Debugging steps (CloudWatch, logs, etc.)
-
-Think: “What to do when things break.”
+* No secrets in code
+* IAM least privilege only
+* No wildcard permissions
+* Dependency scanning enabled
+* Secret scanning enabled
+* Production protected by approval gate
 
 ---
 
-### `tasks.md`
-Lightweight task tracking inside the repo.
+## 📈 Observability Model
 
-Used for:
-- Features
-- Bugs
-- Improvements
-
-Recommended format:
-- Status (Todo / In Progress / Done)
-- Priority
-- Description
+* Structured JSON logs
+* RequestId tracking
+* CloudWatch metrics
+* Error tracing enabled
+* API latency monitoring
 
 ---
 
-### Why this matters
+## ⚙️ Runtime Model
 
-Most projects fail due to:
-- Lost context
-- Repeated decisions
-- Poor debugging visibility
+* Feature flags control behavior
+* Centralized config validation
+* Strict environment separation
+* Safe rollback support
 
-This system prevents that.
+---
 
-## 💡 What You Practice With This Template
+## 🧠 Documentation System
 
-Using this template trains you in:
-- Professional GitHub workflows
-- Branching strategies
-- Pull request discipline
-- CI/CD troubleshooting
-- Merge conflict resolution
-- Release hygiene
-- Security-aware development
-- Production-ready repo structure
+### architecture.md
 
-## 🏁 Final Note
+System structure and design
 
-This template is opinionated by design.
+### cicd-workflow.md
 
-Follow it, and you won't just ship projects — you'll build engineering discipline that scales with you.
+Pipeline and deployment flow
 
-**Treat solo work like team work.**  
-**Future you will thank you.**
+### deployment-flow.md
 
-Happy shipping 🚀
+Release and rollback strategy
+
+### observability.md
+
+Logging, metrics, tracing
+
+### security.md
+
+Security policies and IAM rules
+
+### environments.md
+
+Environment definitions (dev/staging/prod)
+
+---
+
+## 💡 Engineering Principles
+
+* Everything must be reproducible
+* Everything must be testable
+* Everything must be observable
+* Everything must be deployable via CI
+* Manual actions are exceptions, not defaults
+
+---
+
+## 🏁 Final Rule
+
+If a change is not:
+
+* tested
+* reviewed
+* observable
+* deployable
+
+It is not done.
+
+---
+
+This system is designed to enforce production-level engineering discipline through automation, structure, and AI constraints.

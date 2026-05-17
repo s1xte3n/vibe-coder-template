@@ -117,3 +117,6 @@ docs/.docusaurus/
 ####################################
 *.tgz
 *.zip
+CLAUDE.local.md
+.claude/settings.local.json
+.mcp.local.json

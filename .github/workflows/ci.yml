@@ -1,32 +1,30 @@
-name: CI
+name: CI Pipeline
 
 on:
   pull_request:
-    branches:
-      - develop
-      - main
+    branches: [develop, main]
 
 jobs:
-  ci:
-    name: ci
+  lint-test-build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
       - name: Install dependencies
         run: npm install
 
-      - name: Fix node_modules permissions
-        run: chmod -R 755 node_modules/.bin
-
-      - name: Run lint
+      - name: Lint
         run: npm run lint
 
-      - name: Run tests
-        run: npm test
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build
